@@ -1,0 +1,8 @@
+{
+  "name": "Resume Tailor",
+  "description": "Tailor your resume to any job description with instant before-and-after match scores, keyword alignment, and detailed wording changes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

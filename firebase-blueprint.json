@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account profile document storing authentication metadata.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The unique Firebase Auth UID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User email address."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Display name of the user."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Profile picture URL."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when user profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when user profile was last updated."
+        }
+      },
+      "required": ["userId", "email"]
+    },
+    "ResumeVersion": {
+      "title": "ResumeVersion",
+      "description": "A tailored resume version saved for a specific role and company.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Document ID."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "company": {
+          "type": "string",
+          "maxLength": 150,
+          "description": "Target company name."
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 150,
+          "description": "Target role or job title."
+        },
+        "scores": {
+          "type": "object",
+          "description": "Before and after match scores."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Draft", "Applied", "Interview", "Offer", "Rejected"],
+          "description": "Application pipeline status."
+        },
+        "date": {
+          "type": "string",
+          "description": "Human-readable or ISO formatted creation date."
+        },
+        "resumeText": {
+          "type": "string",
+          "maxLength": 50000,
+          "description": "Original resume text."
+        },
+        "jobDescription": {
+          "type": "string",
+          "maxLength": 50000,
+          "description": "Target job description text."
+        },
+        "tailoredResume": {
+          "type": "string",
+          "maxLength": 50000,
+          "description": "Full tailored resume text."
+        },
+        "summaryOfImprovements": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Overview of wording improvements."
+        },
+        "matchedKeywordsCount": {
+          "type": "number",
+          "description": "Count of matched keywords."
+        },
+        "gapsCount": {
+          "type": "number",
+          "description": "Count of identified gaps."
+        },
+        "changesCount": {
+          "type": "number",
+          "description": "Count of wording changes."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["userId", "company", "role", "scores", "status", "date"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "UserProfile"
+      },
+      "description": "Stores user profile info accessible only by the owner."
+    },
+    "/users/{userId}/versions/{versionId}": {
+      "schema": {
+        "$ref": "ResumeVersion"
+      },
+      "description": "Stores tailored resume versions accessible only by the owning user."
+    }
+  }
+}
